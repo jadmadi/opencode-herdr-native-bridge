@@ -1,13 +1,14 @@
 {
   "name": "opencode-herdr-native-bridge",
-  "version": "2026.11.1",
-  "builtUnder": "0.0.0-native-37",
+  "version": "2026.12.0",
+  "builtUnder": "2.5.1",
   "description": "OpenCode V2 TUI plugin that bridges opencode-native panes to Herdr TUI 0.9.5",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "test": "script/test",
-    "check": "script/check"
+    "check": "script/check",
+    "test:tear": "tear test herdr.tear.ts --runs 50"
   },
   "exports": {
     "./tui": "./tui.ts"
@@ -25,5 +26,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jadmadi/opencode-herdr-native-bridge.git"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "^0.3.1"
   }
 }

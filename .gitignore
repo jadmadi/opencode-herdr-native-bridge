@@ -5,3 +5,6 @@ rm/
 *.log
 .DS_Store
 aube-lock.yaml
+
+# Tear model failures
+.tear-failures/

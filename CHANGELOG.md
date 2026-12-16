@@ -2,6 +2,13 @@
 
 Notable changes to opencode-herdr-native-bridge. Versions use CalVer (YYYY.MM.MICRO).
 
+## 2026.12.0
+
+- Document `cli.json` with the `plugins` array; `tui.jsonc` is legacy.
+- Record OpenCode 2.5.1 as the runtime baseline.
+- Add a Tear model test and `test:tear` script.
+- Verified against OpenCode 2.5.1.
+
 ## 2026.11.1
 
 - Relicense from AGPL-3.0-only to MIT.
