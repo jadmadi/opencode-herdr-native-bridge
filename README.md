@@ -14,16 +14,16 @@ Symlink the repo into OpenCode's plugins directory:
 ln -s "$PWD" ~/.config/opencode/plugins/opencode-herdr-native-bridge
 ```
 
-Or add the TUI entrypoint to `~/.config/opencode/tui.jsonc`:
+Or add the plugin directory to `~/.config/opencode/cli.json`:
 
-```jsonc
+```json
 {
-  "plugin": [
-    "./herdr-tui-session.js",
-    "file:///path/to/opencode-herdr-native-bridge/tui.ts"
-  ]
+  "plugins": ["file:///path/to/opencode-herdr-native-bridge"]
 }
 ```
+
+OpenCode 2.x reads CLI settings from `cli.json`; `tui.jsonc` is legacy and is
+ignored once `cli.json` exists.
 
 Launch `opencode-native` inside any Herdr TUI pane:
 
@@ -37,8 +37,9 @@ The sidebar shows `opencode` by default. Set `HERDR_AGENT` to override it:
 HERDR_AGENT=oc-ru opencode-native -s <session-id>
 ```
 
-Tested against `opencode-native` `0.0.0-native-37` and `herdr` `0.9.5`. Pin a
-release by checking out a tag such as `v2026.11.1` before linking.
+Tested against `opencode-native` `0.0.0-native-37` and `herdr` `0.9.5`.
+Loads on OpenCode 2.5.1 and `opencode-native` `0.0.0-native-59`. Pin a release
+by checking out a tag such as `v2026.12.0` before linking.
 
 ## Why the bridge is needed and how it works
 
@@ -70,6 +71,7 @@ Each step maps directly to those gaps:
 
 - Requires Linux `/proc/<ppid>/environ` and `tail --pid`.
 - Run `./script/check` (syntax check and `bun test`) to verify locally.
+- Run `aube run test:tear` to run the Tear model test.
 
 ## License
 

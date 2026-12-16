@@ -20,6 +20,7 @@ This runs `bun build --no-bundle tui.ts` and `bun test`.
 ## Constraints
 
 - Keep the plugin dependency-free (Node built-ins only).
+- Document TUI config in `cli.json` under `plugins`; `tui.jsonc` is legacy.
 - Export `VERSION` matching `package.json.version`.
 - Never activate when `HERDR_*` is already present in `process.env`, so classic
   `opencode` keeps using `herdr-opencode`.
